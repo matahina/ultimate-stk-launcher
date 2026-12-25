@@ -471,7 +471,7 @@ def enderella():
 
     return messengerella
 
-def dl_file(the_url,the_name, the_ext = ".xml",the_dir = ""):
+def dl_file(the_url,the_name, the_ext = ".xml",the_dir = "",data=None):
     messengerella = []
     messengerella.append("\n# "+the_name)
 
@@ -480,7 +480,7 @@ def dl_file(the_url,the_name, the_ext = ".xml",the_dir = ""):
     try:
         with tempfile.TemporaryDirectory(dir=destination.parent) as tmp_dir:
             tmp_file = Path(tmp_dir,destination.name)
-            request.urlretrieve(the_url,str(tmp_file))
+            request.urlretrieve(the_url,str(tmp_file),data=data)
             tmp_file.replace(destination)
     except Exception:
         libs.variables.mylog.exception("Could not retrieve "+the_url)
@@ -495,7 +495,7 @@ def update_online_database():
     messengerella = []
     messengerella.append("## Checking who's online")
 
-    messengerella = messengerella + dl_file("https://online.supertuxkart.net/api/v2/server/get-all","online_now")
+    messengerella = messengerella + dl_file("https://online.supertuxkart.net/api/v2/server/get-all/","online_now",data=b"")
 
     libs.variables.online_db.init_list()
 
